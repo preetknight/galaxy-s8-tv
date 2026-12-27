@@ -1,0 +1,8 @@
+.DS_Store
+*.o
+*.idsig
+build/tmp_*/
+build/classes_*/
+build/ir_app/
+build/splash_app/
+build/tv_anim_overlay/

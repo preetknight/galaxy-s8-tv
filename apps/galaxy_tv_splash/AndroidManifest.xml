@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.preetknight.galaxytvsplash"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="28" />
+
+    <application
+        android:label="Galaxy TV"
+        android:hardwareAccelerated="true"
+        android:allowBackup="false"
+        android:theme="@style/SplashTheme">
+
+        <!-- Default HOME router: plays Galaxy TV animation on every fresh boot before Glass Launcher,
+             then forwards subsequent Home presses straight to PreetKnight Glass Launcher in <15ms -->
+        <activity
+            android:name=".HomeRouterActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:stateNotNeeded="true"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|navigation">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Direct splash trigger for HDMI hotplug & live preview -->
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTop"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|keyboardHidden|keyboard|navigation" />
+    </application>
+</manifest>
